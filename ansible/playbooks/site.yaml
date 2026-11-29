@@ -1,0 +1,8 @@
+---
+- name: Configure server
+  hosts: server
+  gather_facts: false
+  become: true
+
+  roles:
+    - sshd_config

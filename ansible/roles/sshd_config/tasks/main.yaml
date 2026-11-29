@@ -1,0 +1,7 @@
+---
+- name: Configure sshd settings
+  ansible.builtin.copy:
+    src: 10-authentication.conf
+    dest: /etc/ssh/sshd_config.d/
+    mode: '0600'
+  notify: Reload sshd
