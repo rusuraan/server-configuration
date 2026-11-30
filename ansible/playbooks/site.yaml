@@ -5,6 +5,7 @@
   become: true
 
   roles:
+    - cockpit_config
     - dnf_automatic
     - lid_switch
     - multimedia

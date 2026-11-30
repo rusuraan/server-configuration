@@ -1,0 +1,21 @@
+---
+- name: Install performance Co-Pilot
+  ansible.builtin.dnf:
+    name: python3-pcp
+    state: present
+
+- name: Enable metrics history
+  ansible.builtin.systemd:
+    name: pmlogger
+    state: started
+    enabled: true
+
+- name: Install filesystem browser
+  ansible.builtin.dnf:
+    name: cockpit-files
+    state: present
+
+- name: Install Podman manager
+  ansible.builtin.dnf:
+    name: cockpit-podman
+    state: present
