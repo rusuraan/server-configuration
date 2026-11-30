@@ -1,0 +1,7 @@
+---
+- name: Configure lid switch behaviour
+  ansible.builtin.copy:
+    src: 99-lid-switch.conf
+    dest: /etc/systemd/logind.conf.d/
+    mode: '0644'
+  notify: Reload systemd-logind config

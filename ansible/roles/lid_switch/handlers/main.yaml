@@ -1,0 +1,5 @@
+---
+- name: Reload systemd-logind config
+  ansible.builtin.systemd:
+    name: systemd-logind
+    state: "reloaded"
