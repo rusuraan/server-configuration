@@ -1,0 +1,35 @@
+---
+- name: Gather distribution facts
+  ansible.builtin.setup:
+    gather_subset:
+      - '!all'
+      - '!min'
+      - 'distribution'
+  when: ansible_facts['distribution_major_version'] is not defined
+
+- name: Install distribution GPG keys
+  ansible.builtin.dnf:
+    name: distribution-gpg-keys
+    state: present
+
+- name: Import RPM Fusion GPG keys
+  ansible.builtin.rpm_key:
+    key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts['distribution_major_version'] }}"
+    state: present
+  loop:
+    - free
+    - nonfree
+
+- name: Install RPM fusion repositories
+  ansible.builtin.dnf:
+    name:
+      - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+      - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+    state: present
+
+- name: Install RPM Fusion tainted repositories
+  ansible.builtin.dnf:
+    name:
+      - rpmfusion-free-release-tainted
+      - rpmfusion-nonfree-release-tainted
+    state: present
