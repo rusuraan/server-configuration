@@ -7,6 +7,7 @@
   roles:
     - dnf_automatic
     - lid_switch
+    - multimedia
     - rpmfusion
     - screen_disable
     - sshd_config

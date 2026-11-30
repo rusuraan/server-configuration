@@ -1,0 +1,34 @@
+---
+- name: Swap to full ffmpeg
+  ansible.builtin.dnf:
+    name: ffmpeg
+    state: present
+    allowerasing: true
+
+- name: Install additional codec
+  ansible.builtin.dnf:
+    name: "@multimedia"
+    state: present
+    install_weak_deps: false
+    exclude: PackageKit-gstreamer-plugin
+
+- name: Install hardware accelerated codec
+  ansible.builtin.dnf:
+    name: intel-media-driver
+    state: present
+
+- name: Install encrypted DVD support
+  ansible.builtin.dnf:
+    name: libdvdcss
+    state: present
+
+- name: Install firmware from nonfree-tainted
+  ansible.builtin.dnf:
+    name: "*-firmware"
+    state: present
+    disablerepo: "*"
+    enablerepo: rpmfusion-nonfree-tainted
+
+# TODO:
+# Investigate Intel Vulkan Video Support
+# Still experimental as of 30-11-26
