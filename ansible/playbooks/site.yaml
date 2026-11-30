@@ -5,6 +5,7 @@
   become: true
 
   roles:
+    - dnf_automatic
     - lid_switch
     - screen_disable
     - sshd_config

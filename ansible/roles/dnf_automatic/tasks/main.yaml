@@ -1,0 +1,27 @@
+---
+- name: Install dnf5 automatic service
+  ansible.builtin.dnf:
+    name: dnf5-plugin-automatic
+    state: present
+
+- name: Configure automatic dnf updates
+  ansible.builtin.copy:
+    src: automatic.conf
+    dest: /etc/dnf/dnf5-plugins/
+    mode: '0644'
+
+- name: Configure timer
+  ansible.builtin.copy:
+    src: time.conf
+    # Work around a Cockpit issue; update this path once fixed:
+    # https://github.com/cockpit-project/cockpit/issues/22184
+    dest: /etc/systemd/system/dnf5-automatic.timer.d/
+    mode: '0644'
+  register: dnf_automatic_timer_dropin
+
+- name: Enable timer
+  ansible.builtin.systemd:
+    name: dnf5-automatic.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ dnf_automatic_timer_dropin.changed }}"
