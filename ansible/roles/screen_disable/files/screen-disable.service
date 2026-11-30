@@ -1,0 +1,13 @@
+[Unit]
+Description=Turn off laptop screen backlight
+After=systemd-backlight@backlight:intel_backlight.service
+ConditionPathExists=/sys/class/backlight/intel_backlight/bl_power
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/sh -c 'echo 4 > /sys/class/backlight/intel_backlight/bl_power'
+ExecStop=/usr/bin/sh -c 'echo 0 > /sys/class/backlight/intel_backlight/bl_power'
+
+[Install]
+WantedBy=multi-user.target
