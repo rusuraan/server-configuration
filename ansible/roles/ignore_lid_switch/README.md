@@ -5,6 +5,7 @@ Configures `systemd-logind` to ignore the laptop lid switch, so closing the lid 
 ## Requirements
 
 - A Linux system using `systemd-logind`.
+- Root privileges (`become: true`).
 
 ## How it works
 
