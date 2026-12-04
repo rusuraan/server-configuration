@@ -1,0 +1,14 @@
+[Unit]
+Description=Turn off laptop screen backlight
+After=systemd-backlight@backlight:{{ disable_backlight_device }}.service
+ConditionPathExists=/sys/class/backlight/{{ disable_backlight_device }}/bl_power
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+ExecStart=/usr/bin/sh -c 'printf 4 > /sys/class/backlight/{{ disable_backlight_device }}/bl_power'
+ExecStop=/usr/bin/sh -c 'printf 0 > /sys/class/backlight/{{ disable_backlight_device }}/bl_power'
+
+[Install]
+WantedBy=multi-user.target

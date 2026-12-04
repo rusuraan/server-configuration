@@ -1,0 +1,28 @@
+---
+- name: Check that the backlight device exists
+  ansible.builtin.stat:
+    path: "/sys/class/backlight/{{ disable_backlight_device }}/"
+  register: disable_backlight_stat
+
+- name: Fail if the backlight device is missing
+  ansible.builtin.assert:
+    that: disable_backlight_stat.stat.exists
+    fail_msg: >-
+      Backlight device '{{ disable_backlight_device }}' does not exist.
+      Check /sys/class/backlight/ and set disable_backlight_device accordingly.
+    success_msg: "Backlight device {{ disable_backlight_device }} found"
+    quiet: true
+
+- name: Install disable-backlight systemd service
+  ansible.builtin.template:
+    src: disable-backlight.service.j2
+    dest: "/etc/systemd/system/{{ disable_backlight_service_name }}.service"
+    mode: "0644"
+  notify: Restart disable_backlight service
+
+- name: Enable and start backlight service
+  ansible.builtin.systemd_service:
+    name: "{{ disable_backlight_service_name }}"
+    enabled: true
+    state: started
+    daemon_reload: true
