@@ -8,6 +8,6 @@
     - cockpit_config
     - disable_backlight
     - dnf_automatic
-    - lid_switch
+    - ignore_lid_switch
     - multimedia
     - sshd_config
